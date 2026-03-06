@@ -4,78 +4,47 @@ import "../Coins.css";
 import { carregarCoinsSeason } from "../../../services/carregarCoinsSeason";
 
 export default function Loja({ seasonId }) {
+
   const [players, setPlayers] = useState([]);
   const [rewards, setRewards] = useState([]);
-  const [transactions, setTransactions] = useState([]);
   const [redemptions, setRedemptions] = useState([]);
-  const [modal, setModal] = useState(null);
+
+  const [jogadorSelecionado, setJogadorSelecionado] = useState(null);
   const [confirmando, setConfirmando] = useState(null);
 
-  const cacheRef = useRef({}); // cache por temporada
+  const cacheRef = useRef({});
 
   useEffect(() => {
     if (!seasonId) return;
     carregarTudo();
   }, [seasonId]);
 
-  
-function atualizarSaldoInstantaneo(playerId, valorGasto) {
-  setRedemptions(prev => [
-    ...prev,
-    {
-      player_id: playerId,
-      cost_at_time: valorGasto
-    }
-  ]);
-}
-
-async function buscarJogadores() {
-
-  const lista = await carregarCoinsSeason(seasonId);
-
-  setJogadores(lista);
-
-}
 
   async function carregarTudo() {
-    // 🔥 cache igual Ranking
+
     if (cacheRef.current[seasonId]) {
       const cached = cacheRef.current[seasonId];
       setPlayers(cached.players);
-      setTransactions(cached.transactions);
-      setRedemptions(cached.redemptions);
       setRewards(cached.rewards);
+      setRedemptions(cached.redemptions);
       return;
     }
 
-    const [
-      { data: playersData },
-      { data: transactionsData },
-      { data: redemptionsData },
-      { data: rewardsData }
-    ] = await Promise.all([
-      supabase.from("players").select("id, nick").order("nick"),
+    const listaPlayers = await carregarCoinsSeason(seasonId);
 
-      supabase
-        .from("coin_transactions")
-        .select("player_id, amount")
-        .eq("season_id", seasonId),
+    const { data: redemptionsData } = await supabase
+      .from("redemptions")
+      .select("player_id, cost_at_time")
+      .eq("season_id", seasonId);
 
-      supabase
-        .from("redemptions")
-        .select("player_id, cost_at_time")
-        .eq("season_id", seasonId),
-
-      supabase
-        .from("season_rewards")
-        .select("rewards(*)")
-        .eq("season_id", seasonId)
-        .eq("active", true)
-    ]);
+    const { data: rewardsData } = await supabase
+      .from("season_rewards")
+      .select("rewards(*)")
+      .eq("season_id", seasonId)
+      .eq("active", true);
 
     const dados = {
-      players: playersData || [],
-      transactions: transactionsData || [],
+      players: listaPlayers || [],
       redemptions: redemptionsData || [],
       rewards: rewardsData?.map(r => r.rewards) || []
     };
@@ -83,81 +52,95 @@ async function buscarJogadores() {
     cacheRef.current[seasonId] = dados;
 
     setPlayers(dados.players);
-    setTransactions(dados.transactions);
     setRedemptions(dados.redemptions);
     setRewards(dados.rewards);
   }
 
+
   function calcularCoins(playerId) {
-    const ganhos = transactions
-      .filter(t => t.player_id === playerId)
-      .reduce((total, t) => total + (t.amount || 0), 0);
+
+    const ganhos = players.find(p => p.id === playerId)?.total || 0;
 
     const gastos = redemptions
       .filter(r => r.player_id === playerId)
-      .reduce((total, r) => total + (r.cost_at_time || 0), 0);
+      .reduce((t, r) => t + (r.cost_at_time || 0), 0);
 
     return ganhos - gastos;
   }
 
+
   async function confirmarResgate(reward) {
-  if (!jogadorSelecionado) return;
 
-  if (saldo < reward.cost_coins) {
-    alert("Saldo insuficiente");
-    return;
+    if (!jogadorSelecionado) return;
+
+    const saldo = calcularCoins(jogadorSelecionado.id);
+
+    if (saldo < reward.cost_coins) {
+      alert("Saldo insuficiente");
+      return;
+    }
+
+    const { data: transacao, error: erroTrans } = await supabase
+      .from("coin_transactions")
+      .insert({
+        season_id: seasonId,
+        player_id: jogadorSelecionado.id,
+        type: "redemption",
+        amount: -reward.cost_coins,
+        description: `Resgate - ${reward.name}`,
+      })
+      .select()
+      .single();
+
+    if (erroTrans) {
+      console.error("Erro transação:", erroTrans);
+      return;
+    }
+
+    const { error } = await supabase
+      .from("redemptions")
+      .insert({
+        season_id: seasonId,
+        player_id: jogadorSelecionado.id,
+        reward_id: reward.id,
+        coin_transaction_id: transacao.id,
+        cost_at_time: reward.cost_coins
+      });
+
+    if (error) {
+      console.error("Erro redemption:", error);
+      return;
+    }
+
+    // atualização instantânea
+    setRedemptions(prev => [
+      ...prev,
+      {
+        player_id: jogadorSelecionado.id,
+        cost_at_time: reward.cost_coins
+      }
+    ]);
+
+    setConfirmando(null);
+    setJogadorSelecionado(null);
   }
-
-  // 1️⃣ registrar transação
-  const { data: transacao, error: erroTrans } = await supabase
-    .from("coin_transactions")
-    .insert({
-      season_id: seasonId,
-      player_id: jogadorSelecionado.id,
-      type: "redemption",
-      amount: -reward.cost_coins,
-      description: `Resgate - ${reward.name}`,
-    })
-    .select()
-    .single();
-
-  if (erroTrans) {
-    console.error("Erro transação:", erroTrans);
-    return;
-  }
-
-  // 2️⃣ registrar redemption
-  const { error } = await supabase
-    .from("redemptions")
-    .insert({
-      season_id: seasonId,
-      player_id: jogadorSelecionado.id,
-      reward_id: reward.id,
-      coin_transaction_id: transacao.id,
-      cost_at_time: reward.cost_coins
-    });
-
-  if (error) {
-    console.error("Erro redemption:", error);
-    return;
-  }
-
-  buscarJogadores();
-  fecharModal();
-}
 
 
   return (
     <div className="coinsContainer">
+
       <div className="cardCoins">
         <h3>Loja - Jogadores</h3>
 
         <div className="listaPremios">
+
           {players.map(player => {
+
             const saldo = calcularCoins(player.id);
 
             return (
               <div key={player.id} className="itemPremio">
+
                 <div className="infoPremio">
                   <div className="nomePremio">
                     {player.nick}
@@ -170,33 +153,45 @@ async function buscarJogadores() {
 
                 <button
                   className="buttonSalvar"
-                  onClick={() => setModal(player)}
+                  onClick={() => setJogadorSelecionado(player)}
                 >
                   Resgatar
                 </button>
+
               </div>
             );
           })}
+
         </div>
       </div>
 
-      {modal && (
+
+      {jogadorSelecionado && (
+
         <div className="modalOverlay fadeIn">
+
           <div className="modalConteudo slideUp">
+
             <h3>
-              {modal.nick}
+              {jogadorSelecionado.nick}
+
               <span style={{ marginLeft: 10, opacity: 0.7 }}>
-                💰 {calcularCoins(modal.id)} coins
+                💰 {calcularCoins(jogadorSelecionado.id)} coins
               </span>
             </h3>
 
+
             {rewards.map(reward => {
-              const saldo = calcularCoins(modal.id);
+
+              const saldo = calcularCoins(jogadorSelecionado.id);
               const insuficiente = saldo < reward.cost_coins;
 
               return (
+
                 <div key={reward.id} className="itemPremio">
+
                   <div className="infoPremio">
+
                     <div className="nomePremio">
                       {reward.name}
                     </div>
@@ -204,6 +199,7 @@ async function buscarJogadores() {
                     <div className="badgeCoins">
                       {reward.cost_coins} coins
                     </div>
+
                   </div>
 
                   <button
@@ -211,14 +207,12 @@ async function buscarJogadores() {
                     disabled={insuficiente}
                     style={{
                       opacity: insuficiente ? 0.5 : 1,
-                      cursor: insuficiente
-                        ? "not-allowed"
-                        : "pointer",
+                      cursor: insuficiente ? "not-allowed" : "pointer"
                     }}
                     onClick={() =>
                       setConfirmando({
-                        player: modal,
-                        reward,
+                        player: jogadorSelecionado,
+                        reward
                       })
                     }
                   >
@@ -226,24 +220,35 @@ async function buscarJogadores() {
                       ? "Coins insuficientes"
                       : "Resgatar"}
                   </button>
+
                 </div>
+
               );
+
             })}
+
 
             <button
               className="botaoDanger"
-              onClick={() => setModal(null)}
+              onClick={() => setJogadorSelecionado(null)}
               style={{ marginTop: 15 }}
             >
               Fechar
             </button>
+
           </div>
+
         </div>
+
       )}
 
+
       {confirmando && (
+
         <div className="modalOverlay fadeIn">
+
           <div className="modalConteudo slideUp">
+
             <h3>Confirmar Resgate</h3>
 
             <p><b>{confirmando.player.nick}</b></p>
@@ -253,10 +258,7 @@ async function buscarJogadores() {
             <button
               className="buttonSalvar"
               onClick={() =>
-                confirmarResgate(
-                  confirmando.player,
-                  confirmando.reward
-                )
+                confirmarResgate(confirmando.reward)
               }
             >
               Confirmar
@@ -269,9 +271,13 @@ async function buscarJogadores() {
             >
               Cancelar
             </button>
+
           </div>
+
         </div>
+
       )}
+
     </div>
   );
 }
