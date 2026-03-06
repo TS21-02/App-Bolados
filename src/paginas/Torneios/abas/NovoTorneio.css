@@ -1,0 +1,140 @@
+/* ===== CONTAINER ===== */
+
+.novoTorneioContainer {
+  padding: 20px;
+}
+
+/* ===== GRID INFOS ===== */
+
+.gridInfos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* ===== INPUT PADRÃO ===== */
+
+.inputPadrao {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--borda);
+  background: #1c1c1c;
+  color: var(--texto);
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
+  width: 100%;
+}
+
+.inputPadrao:focus {
+  border-color: rgba(255, 0, 0, 0.6);
+  box-shadow: 0 0 8px rgba(255, 0, 0, 0.25);
+}
+
+textarea.inputPadrao {
+  min-height: 100px;
+  padding: 10px 12px;
+  resize: vertical;
+}
+
+/* ===== CARD SEÇÃO ===== */
+
+.cardSecao {
+  background: #141414;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid #2a2a2a;
+  margin-bottom: 20px;
+}
+
+/* ===== SEÇÃO JOGADORES ===== */
+
+.secaoJogadores {
+  margin-top: 10px;
+}
+
+.rotuloSecao {
+  font-weight: 600;
+  margin-bottom: 12px;
+  font-size: 15px;
+  color: #fff;
+}
+
+/* ===== BUSCA ===== */
+
+.campoBuscaWrapper {
+  position: relative;
+}
+
+.dropdownBusca {
+  position: absolute;
+  top: 45px;
+  left: 0;
+  right: 0;
+  background: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 10px;
+  max-height: 250px;
+  overflow-y: auto;
+  z-index: 999;
+}
+
+.itemBusca {
+  padding: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.itemBusca:hover {
+  background: #2c2c2c;
+}
+
+.guildBusca {
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+/* ===== SELECIONADOS ===== */
+
+.listaSelecionados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.chipJogador {
+  background: #2c2c2c;
+  padding: 6px 12px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.chipJogador span {
+  cursor: pointer;
+  color: #ff4d4f;
+  font-weight: bold;
+}
+
+/* ===== BOTÃO ===== */
+
+.buttonSalvar {
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 0, 0, 0.3);
+  background: rgba(255, 0, 0, 0.12);
+  color: var(--texto);
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.buttonSalvar:hover {
+  background: rgba(255, 0, 0, 0.2);
+}

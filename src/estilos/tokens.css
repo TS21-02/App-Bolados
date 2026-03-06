@@ -1,0 +1,42 @@
+:root {
+  --fundo: #0b0b0d;
+  --painel: #121216;
+  --card: #17171d;
+
+  --texto: #ffffff;
+  --muted: #b7b7c2;
+
+  --vermelho: #e11d2e;
+  --vermelho2: #b90f1d;
+
+  --borda: rgba(255, 255, 255, 0.08);
+
+  --raio: 16px;
+  --raio2: 22px;
+
+  --sombra: 0 10px 30px rgba(0, 0, 0, 0.35);
+
+  --gap: 14px;
+  --gap2: 18px;
+
+  --max: 980px;
+
+  --fonte: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #16161c 0%, var(--fundo) 60%);
+  color: var(--texto);
+  font-family: var(--fonte);
+}
+
+button,
+input,
+select {
+  font-family: var(--fonte);
+}

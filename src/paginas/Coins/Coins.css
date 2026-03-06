@@ -1,0 +1,277 @@
+/* ===== PÁGINA ===== */
+
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cabecalhoPagina {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.tituloPagina {
+  margin: 0;
+  font-size: 20px;
+}
+
+.textoAjuda {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.subAbas {
+  display: flex;
+  gap: 10px;
+}
+
+.subAbaBtn {
+  flex: 1;
+  padding: 12px 10px;
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--borda);
+  color: var(--muted);
+
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.subAbaBtn.ativo {
+  background: rgba(225, 29, 46, 0.18);
+  border-color: rgba(225, 29, 46, 0.35);
+  color: white;
+}
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.input,
+.select {
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.25);
+  padding: 0 12px;
+  color: white;
+  outline: none;
+}
+
+.input:focus,
+.select:focus {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* ===== CONTAINER BASE ===== */
+
+.coinsContainer {
+  padding: 20px;
+}
+
+/* ===== ABAS ===== */
+
+.abasWrapper {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.abaBotao {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1px solid #2a2a2a;
+  background: #1c1c1c;
+  color: var(--texto);
+  cursor: pointer;
+  transition: 0.2s;
+  font-weight: 600;
+}
+
+.abaBotao.ativa {
+  border: 1px solid rgba(255, 0, 0, 0.4);
+  background: rgba(255, 0, 0, 0.12);
+}
+
+/* ===== CARD PADRÃO ===== */
+
+.cardCoins {
+  background: #141414;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid #2a2a2a;
+  margin-bottom: 20px;
+}
+
+/* ===== LISTA ===== */
+
+.listaPremios {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.itemPremio {
+  background: #1c1c1c;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid #2a2a2a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.infoPremio {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nomePremio {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.descricaoPremio {
+  font-size: 13px;
+  opacity: 0.6;
+}
+
+.badgeCoins {
+  background: rgba(255, 0, 0, 0.15);
+  border: 1px solid rgba(255, 0, 0, 0.4);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ===== AÇÕES ===== */
+
+.acoesPremio {
+  display: flex;
+  gap: 8px;
+}
+
+.botaoSecundario {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid #333;
+  background: #2a2a2a;
+  color: white;
+  cursor: pointer;
+}
+
+.botaoDanger {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 0, 0, 0.4);
+  background: rgba(255, 0, 0, 0.15);
+  color: white;
+  cursor: pointer;
+}
+
+/* ===== MODAL RESGATE ===== */
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modalConteudo {
+  background: #141414;
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid #2a2a2a;
+  width: 500px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.fadeIn {
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+.slideUp {
+  animation: slideUp 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.player-card,
+.reward-card {
+  background: #111;
+  border: 1px solid #222;
+  padding: 16px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.player-info,
+.reward-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.player-coins,
+.modal-coins {
+  color: #ff3c3c;
+  font-weight: bold;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-box {
+  background: #0d0d0d;
+  padding: 24px;
+  border-radius: 14px;
+  width: 420px;
+  max-height: 80vh;
+  overflow-y: auto;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}

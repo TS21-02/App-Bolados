@@ -1,0 +1,80 @@
+.historicoContainer {
+  padding: 20px;
+}
+
+.cardHistorico {
+  background: #141414;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid #2a2a2a;
+  margin-bottom: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.cardHistorico:hover {
+  border-color: rgba(255, 0, 0, 0.4);
+  box-shadow: 0 0 12px rgba(255, 0, 0, 0.2);
+}
+
+.topoHistorico {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.nomeHistorico {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.dataHistorico {
+  font-size: 13px;
+  opacity: 0.6;
+}
+
+.infoJogadores {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.podioMini {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.tituloExpandido {
+  margin-top: 15px;
+  padding-top: 12px;
+  border-top: 1px solid #333;
+  text-align: center;
+}
+
+.detalhesExpandido {
+  margin-top: 15px;
+  padding-top: 12px;
+  border-top: 1px solid #333;
+}
+
+.listaExpandida {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.listaJogadores {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.bracketMini {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin-bottom: 15px;
+}

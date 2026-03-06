@@ -1,0 +1,143 @@
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cabecalhoPagina {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.tituloPagina {
+  margin: 0;
+  font-size: 20px;
+}
+
+.textoAjuda {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.subAbas {
+  display: flex;
+  gap: 10px;
+}
+
+.subAbaBtn {
+  flex: 1;
+  padding: 12px 10px;
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--borda);
+  color: var(--muted);
+
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.subAbaBtn.ativo {
+  background: rgba(225, 29, 46, 0.18);
+  border-color: rgba(225, 29, 46, 0.35);
+  color: white;
+}
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rotulo {
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.input,
+.select {
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.25);
+  padding: 0 12px;
+  color: white;
+  outline: none;
+}
+
+.input:focus,
+.select:focus {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.linhaAddJogador {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.gridJogadores2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.coluna {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.linhaJogador {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+
+.nick {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.botaoX {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 0, 0, 0.12);
+  color: white;
+  cursor: pointer;
+}
+
+.botaoX:hover {
+  background: rgba(255, 0, 0, 0.22);
+}
+
+.acoesRodape {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.msg {
+  font-size: 13px;
+  opacity: 0.85;
+  text-align: left;
+}

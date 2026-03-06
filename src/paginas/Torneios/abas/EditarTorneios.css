@@ -1,0 +1,329 @@
+.editar-torneios {
+  padding: 20px;
+}
+
+.card-torneio {
+  border: 1px solid #ccc;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.card-torneio h3 {
+  margin-bottom: 5px;
+}
+
+.card-torneio button {
+  margin-top: 10px;
+  padding: 8px;
+}
+
+
+/* Estilos para a lista de selecionados do Top 8 */
+.selecionado {
+  background: rgba(0, 200, 120, 0.08);
+  border-left: 4px solid #00c878;
+}
+
+
+/* Estilos para a aba de Editar */
+.subAbas {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.aba {
+  display: grid;
+  flex: auto;
+  padding: 8px;
+  border: none;
+  background: #2b2b2b;
+  color: #aaa;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+.ativa {
+  font-weight: 500;
+  background: rgba(225, 29, 46, 0.18);
+  border: 1px solid var(--borda);
+  border-color: rgba(226, 33, 50, 0.35);
+  color: white;
+}
+.bracketContainer {
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+}
+.coluna {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.bracketCard {
+  padding: 10px;
+  background: #2a2a2a;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 500;
+}
+.bracketCard.destaque {
+  border-left: 4px solid #00c878;
+}
+.bracket {
+  position: relative;
+}
+.fase {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.slot {
+  padding: 12px;
+  background: #2b2b2b;
+  border-radius: 8px;
+  text-align: center;
+}
+.slot.pequeno {
+  font-size: 12px;
+  padding: 6px;
+  width: 100%;
+  text-align: center;
+  background: #2a2a2a;
+  border-radius: 6px;
+}
+.slot.medio {
+  font-size: 14px;
+  padding: 8px;
+}
+.colunaTop4::after {
+  content: "";
+  position: relative;
+  right: -8px;
+  top: 30%;
+  width: 16px;
+  height: 40%;
+  border-right: 2px solid #777;
+  border-top: 2px solid #777;
+  border-bottom: 2px solid #777;
+}
+.finalContainer {
+  position: relative;
+}
+.finalContainer::after {
+  content: "";
+  position: absolute;
+  right: -10px;
+  top: 40%;
+  width: 20px;
+  height: 20%;
+  border-right: 2px solid gold;
+  border-top: 2px solid gold;
+  border-bottom: 2px solid gold;
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+.modalCentral {
+  background: #111;
+  padding: 20px;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 350px;
+  animation: fadeIn 0.2s ease;
+}
+.listaModal {
+  max-height: 250px;
+  overflow-y: auto;
+  margin: 15px 0;
+}
+.opcaoModal {
+  padding: 10px;
+  border-radius: 10px;
+  background: #1c1c1c;
+  margin-bottom: 8px;
+  cursor: pointer;
+  text-align: center;
+}
+.opcaoModal:hover {
+  background: #c40000;
+}
+.miniInfo {
+  padding: 10px;
+  margin-top: 5px;
+}
+
+
+/* Estilos para X dos confrontos */
+.duelo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+.versus {
+  font-weight: bold;
+  font-size: 20px;
+  opacity: 0.6;
+}
+
+
+/* Estilos para os cards do bracket */
+.cardBracket {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #444;
+  background: #1e1e1e;
+  text-align: center;
+  min-width: 130px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.cardBracket:hover {
+  transform: scale(1.05);
+}
+.cardBracket.pequeno {
+  font-size: 13px;
+}
+.cardBracket.medio {
+  font-size: 14px;
+}
+.cardBracket.grande {
+  font-size: 15px;
+}
+.cardBracket.campeao {
+  border: 2px solid gold;
+  background: linear-gradient(145deg, #2b2b2b, #1a1a1a);
+  font-weight: bold;
+}
+.cardBracket.animado {
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0px gold; }
+  50% { box-shadow: 0 0 15px gold; }
+  100% { box-shadow: 0 0 0px gold; }
+}
+
+
+/* Estilos para o pódio */
+
+.tituloBanner {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+.podio {
+  background: linear-gradient(
+    180deg,
+    #000 0%,
+    #1a0000 40%,
+    #3a0000 70%,
+    #c40000 100%
+  );
+  text-align: center;
+  padding: 20px;
+  border-radius: 20px;
+  position: relative;
+}
+.molduraInterna {
+  border: 3px solid #c40000;
+  padding: 25px;
+  border-radius: 18px;
+  position: relative;
+  box-shadow: 0 0 25px rgba(196, 0, 0, 0.6);
+}
+.logoBanner {
+  width: 130px;
+  display: block;
+  margin: 0 auto 15px auto;
+}
+.marcaDagua {
+  position: absolute;
+  bottom: 10px;
+  right: 15px;
+  opacity: 0.06;
+  font-size: 50px;
+  font-weight: bold;
+}
+.podioContainer {
+  margin-top: 30px;
+}
+.linhaPodio {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 15px;
+}
+.linhaPodio.centro {
+  justify-content: center;
+}
+.cardPodio {
+  width: 180px;
+  padding: 15px;
+  border-radius: 20px;
+  text-align: center;
+  font-weight: bold;
+}
+.medalha {
+  font-size: 32px;
+  margin-bottom: 5px;
+}
+.nomePodio {
+  text-align: center;
+  font-size: 16px;
+}
+.ouro {
+  background: linear-gradient(145deg, #FFD100, #bb9a17);
+}
+.prata {
+  background: linear-gradient(145deg, #C0C0C0, #6d6b6b);
+}
+.bronze {
+  background: linear-gradient(145deg, #CD7F32, #8d4d10);
+}
+
+/* Estilos para o Nome do Torneio na Edição */
+.headerEdicao {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.statusCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Estilos para os status */
+.statusBadge {
+  padding: 6px 14px;
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.statusBadge.draft {
+  background: #e0e0e0;
+  color: #444;
+}
+
+.statusBadge.ongoing {
+  background: #2196f3;
+  color: white;
+}
+
+.statusBadge.finished {
+  background: #4caf50;
+  color: white;
+}
+/* ====================== */
